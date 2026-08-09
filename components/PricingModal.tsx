@@ -41,12 +41,12 @@ export function PricingModal({
   };
 
   const activePlanKey = isSignedIn
-    ? has?.({ plan: "pro" })
-      ? "pro"
-      : has?.({ plan: "starter" })
-      ? "starter"
-      : "free"
-    : null;
+  ? has?.({ plan: "pro_user" })
+    ? "pro"
+    : has?.({ plan: "starter" })
+    ? "starter"
+    : "free"
+  : null;
 
   return (
     <Dialog>
