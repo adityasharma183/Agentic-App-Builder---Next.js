@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
 import { PricingModal } from "@/components/PricingModal";
-import type { Message, StatusStep } from "@/types/workspace";
+import type { Message,StatusStep } from "@/lib/types/workspace";
 import { createClient } from "@supabase/supabase-js";
-import { BlueTitle } from "./reusables";
+import { BlueTitle } from "./reuseable";
 import Image from "next/image";
 
 const supabase = createClient(
@@ -114,11 +114,11 @@ export function ChatPanel({
       const ext = file.name.split(".").pop();
       const path = `${userId}/${workspaceId ?? "new"}/${Date.now()}.${ext}`;
       const { error } = await supabase.storage
-        .from("workspace-images")
+        .from("forge-image")
         .upload(path, file, { upsert: true });
       if (error) throw error;
       const { data } = supabase.storage
-        .from("workspace-images")
+        .from("forge-image")
         .getPublicUrl(path);
       setPendingImageUrl(data.publicUrl);
     } catch {
